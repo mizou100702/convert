@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:linear-gradient(115deg,#8a6a2f 0%,#e9cf8a 22%,#fff3c9 38%,#c9a254 55%,#f3dc9a 72%,#9c7633 100%);--g:#d8b56a;--ink:#070605}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;color:#efe3c4;font-family:Montserrat,sans-serif;
+ background:radial-gradient(90% 60% at 50% 40%,#1d1710 0%,#0a0806 60%,#050403 100%)}
+.goldtxt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+#stars{position:absolute;inset:0}
+#sky{position:absolute;left:0;right:0;bottom:0;height:1500px;background:url(skyline.svg) center bottom/cover}
+#sky:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,transparent 30%,rgba(7,6,5,.35) 70%,var(--ink) 100%)}
+#dim{position:absolute;inset:0;background:var(--ink);opacity:0}
+.line{height:2px;width:520px;background:linear-gradient(90deg,transparent,var(--g),transparent);transform-origin:center}
+.brand{font-family:Cinzel,serif;font-weight:600;font-size:96px;letter-spacing:.2em;padding-left:.2em;margin:44px 0}
+.brand span{display:inline-block}
+.tag{font-size:26px;letter-spacing:.5em;padding-left:.5em;color:#e6d6ad;font-weight:500}
+.plane{position:absolute;width:90px;height:90px;left:0;top:0;fill:#f3dc9a;filter:drop-shadow(0 0 18px rgba(243,220,154,.7))}
+.route{display:flex;gap:300px;font-family:Cinzel;font-weight:600;font-size:74px;letter-spacing:.2em;color:#fff}
+.route small{display:block;font-family:Montserrat;font-size:24px;letter-spacing:.36em;color:var(--g);margin-top:8px}
+#routeSvg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.city{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:300px;line-height:.9;filter:drop-shadow(0 10px 40px rgba(0,0,0,.8))}
+.lbl{font-size:30px;letter-spacing:.45em;padding-left:.45em;color:#e6d6ad;font-weight:500}
+.amt{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:330px;line-height:1;margin:10px 0}
+.amt sup{font-size:.3em;vertical-align:1.6em;margin-left:10px}
+.note{font-size:32px;letter-spacing:.1em;color:#cbbd98}
+.note b{color:#fff;font-weight:600}
+.first{margin-top:28px;font-size:30px;letter-spacing:.4em;padding-left:.4em;font-weight:700;color:#f3dc9a}
+.seal{position:relative;width:560px;height:560px;border-radius:50%;background:var(--gold);color:#120e08;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+ box-shadow:0 0 0 4px rgba(255,243,201,.5) inset,0 0 0 18px rgba(7,6,5,.9),0 0 0 21px rgba(216,181,106,.75),0 0 140px rgba(216,181,106,.35)}
+.seal .a{font-size:34px;font-weight:700;letter-spacing:.4em;padding-left:.4em}
+.seal .b{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:160px;line-height:.85;margin:14px 0}
+.seal .b small{display:block;font-family:Montserrat;font-size:30px;letter-spacing:.4em;padding-left:.4em;margin:10px 0}
+#shine{position:absolute;top:-20%;bottom:-20%;width:140px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:56px;color:#f1e6c8;margin-top:80px}
+.h{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:110px;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:80px;perspective:1200px}
+.card{width:400px;padding:40px 0 34px;border:2px solid rgba(216,181,106,.5);background:linear-gradient(180deg,#15110b,#0a0806);transform-origin:center top}
+.card .c{font-weight:300;font-size:92px;letter-spacing:.12em;color:#fff;line-height:1}
+.card .n{font-size:22px;letter-spacing:.38em;color:var(--g);font-weight:600;margin-top:14px;padding-left:.38em}
+.cta{display:flex;align-items:center;gap:34px;border-radius:999px;background:var(--gold);color:#120e08;padding:22px 74px 22px 22px;box-shadow:0 0 0 2px rgba(255,243,201,.5) inset}
+.cta .gh{width:128px;height:128px;border-radius:50%;background:#120e08;display:grid;place-items:center}
+.cta .gh svg{width:70px;height:70px;fill:#f3dc9a}
+.cta .t1{font-size:22px;font-weight:600;letter-spacing:.26em}
+.cta .t2{font-size:72px;font-weight:700;line-height:1;margin-top:6px}
+.dm{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:46px;color:#e6d6ad;margin-top:56px}
+.dm b{font-style:normal;font-family:Montserrat;font-size:.7em;font-weight:700;letter-spacing:.1em;color:var(--g)}
+.foot{font-family:Cinzel;font-size:24px;letter-spacing:.5em;padding-left:.5em;color:#a89366;margin-top:110px}
+</style></head><body>
+<div id="v">
+  <svg id="stars" viewBox="0 0 1080 1920"></svg>
+  <div id="sky"></div>
+  <div id="dim"></div>
+  <svg id="routeSvg" viewBox="0 0 1080 1920">
+    <path id="arc" d="M240 700 Q540 470 840 700" fill="none" stroke="#d8b56a" stroke-width="3" stroke-dasharray="8 12"/>
+    <circle id="dA" cx="240" cy="700" r="9" fill="#d8b56a"/><circle id="dB" cx="840" cy="700" r="9" fill="#d8b56a"/>
+  </svg>
+
+  <!-- S1 logo -->
+  <div class="layer" id="s1">
+    <div class="line" id="l1"></div>
+    <div class="brand" id="brand"></div>
+    <div class="line" id="l2"></div>
+    <div class="tag" id="tag1" style="margin-top:44px">BUSINESS &amp; FIRST CLASS</div>
+  </div>
+  <!-- S2 route -->
+  <div class="layer" id="s2" style="justify-content:flex-start;padding-top:560px">
+    <div class="route"><div id="rA">CDG<small>PARIS</small></div><div id="rB">DXB<small>DUBAÏ</small></div></div>
+    <div class="city goldtxt" id="city" style="margin-top:110px">Dubaï</div>
+  </div>
+  <!-- S3 price -->
+  <div class="layer" id="s3">
+    <div class="lbl" id="p1">BUSINESS CLASS · DÈS</div>
+    <div class="amt goldtxt" id="p2"><span id="cnt">0</span><sup>€</sup></div>
+    <div class="note" id="p3">jusqu'à <b>1 200 €</b> selon les dates</div>
+    <div class="first" id="p4">FIRST CLASS SUR DEMANDE</div>
+  </div>
+  <!-- S4 badge -->
+  <div class="layer" id="s4">
+    <div class="seal" id="seal"><div id="shine"></div><span class="a">DE</span><span class="b">-30%<small>À</small>-70%</span><span class="a" style="font-size:26px">SUR TES VOLS</span></div>
+    <div class="sub" id="b2">en Business &amp; First Class</div>
+  </div>
+  <!-- S5 destinations -->
+  <div class="layer" id="s5">
+    <div class="lbl" id="d0">ET AUSSI</div>
+    <div class="h goldtxt" id="d1" style="margin-top:20px">Le monde entier</div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <!-- S6 CTA -->
+  <div class="layer" id="s6">
+    <div class="brand goldtxt" style="font-size:64px;margin:0 0 30px" id="e0">FLY &amp; MORE</div>
+    <div class="h goldtxt" id="e1" style="font-size:96px;margin-bottom:90px">Voyage mieux,<br><i style="font-weight:500">paie moins</i></div>
+    <div class="cta" id="e2"><div class="gh"><svg viewBox="0 0 24 24"><path d="M12 2.5c3.3 0 5.6 2.5 5.6 5.7v2.4c.5.2 1.3-.3 1.8-.1.6.3.4 1-.2 1.3-.7.4-1.8.6-1.7 1.3.5 1.9 2.2 3.4 3.8 3.8.5.1.5.7 0 .9-1 .5-2 .4-2.3.9-.2.4 0 1-.6 1.1-.9.2-1.9-.3-3 .1-1.2.5-1.9 1.6-3.4 1.6s-2.2-1.1-3.4-1.6c-1.1-.4-2.1.1-3-.1-.6-.1-.4-.7-.6-1.1-.3-.5-1.3-.4-2.3-.9-.5-.2-.5-.8 0-.9 1.6-.4 3.3-1.9 3.8-3.8.1-.7-1-.9-1.7-1.3-.6-.3-.8-1-.2-1.3.5-.2 1.3.3 1.8.1V8.2c0-3.2 2.3-5.7 5.6-5.7z"/></svg></div>
+      <div style="text-align:left"><div class="t1">AJOUTE-MOI SUR SNAPCHAT</div><div class="t2">@endofera0</div></div></div>
+    <div class="dm" id="e3">Envoie ta <b>destination + tes dates</b><br>pour recevoir ton devis</div>
+    <div class="foot" id="e4">LE MONDE EN BUSINESS &amp; FIRST CLASS</div>
+  </div>
+
+  <svg class="plane" id="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const win=(t,a,b,f=.45)=>Math.min(P(t,a,a+f),1-P(t,b-f,b));
+// stars
+let st="";let r=7;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+for(let i=0;i<160;i++)st+=`<circle cx="${rnd()*1080}" cy="${rnd()*1920}" r="${.6+rnd()*1.6}" fill="#fff6dc" data-p="${rnd()*6}"/>`;
+$('stars').innerHTML=st;const stars=[...$('stars').children];
+$('brand').innerHTML=[..."FLY & MORE"].map(c=>`<span class="goldtxt">${c===' '?'&nbsp;':c}</span>`).join('');
+const letters=[...$('brand').children];
+const dest=[["HKT","PHUKET"],["DPS","BALI"],["MIA","MIAMI"],["DSS","DAKAR"],["LAX","LOS ANGELES"],["HND","TOKYO"]];
+$('grid').innerHTML=dest.map(d=>`<div class="card"><div class="c">${d[0]}</div><div class="n">${d[1]}</div></div>`).join('');
+const cards=[...$('grid').children];
+const arc=$('arc'),L=arc.getTotalLength();
+function planeAt(x,y,ang,op,s=1){const p=$('plane');p.style.opacity=op;p.style.transform=`translate(${x-45}px,${y-45}px) rotate(${ang}deg) scale(${s})`}
+window.setT=function(t){
+  stars.forEach(s=>s.setAttribute('opacity',(.35+.35*Math.sin(t*2+ +s.dataset.p)).toFixed(2)));
+  // S1
+  $('s1').style.opacity=win(t,0,4.4,.5);
+  $('l1').style.transform=`scaleX(${eo(P(t,.2,1.2))})`;$('l2').style.transform=`scaleX(${eo(P(t,.4,1.4))})`;
+  letters.forEach((l,i)=>{const k=eo(P(t,.6+i*.08,1.2+i*.08));l.style.opacity=k;l.style.transform=`translateY(${(1-k)*40}px)`;l.style.filter=`blur(${(1-k)*8}px)`});
+  const tg=P(t,2,2.7);$('tag1').style.opacity=tg;$('tag1').style.letterSpacing=(.8-.3*eo(tg))+'em';
+  $('s1').style.transform=`scale(${1+.06*P(t,0,4.4)})`;
+  // plane flyover S1
+  let planeSet=false;
+  if(t>=1.4&&t<=3.6){const k=eio(P(t,1.4,3.6));const x=-120+k*1320,y=1500-Math.sin(k*Math.PI)*260-k*160;
+    const ang=90-Math.cos(k*Math.PI)*28;planeAt(x,y,ang,1,1.1);planeSet=true}
+  // skyline
+  const skyIn=eo(P(t,4,5.6)), skyOut=P(t,16.8,17.8);
+  $('sky').style.transform=`translateY(${(1-skyIn)*700+skyOut*300}px)`;$('sky').style.opacity=skyIn*(1-skyOut);
+  $('dim').style.opacity=.55*P(t,8.8,9.6)*(1-P(t,16.8,17.8));
+  // S2
+  $('s2').style.opacity=win(t,4.4,9.4,.5);
+  $('rA').style.opacity=P(t,4.6,5.1);$('rB').style.opacity=P(t,6.3,6.8);
+  const dk=eio(P(t,5,6.6));arc.style.strokeDashoffset=0;arc.setAttribute('stroke-dasharray',`${L*dk} ${L}`);
+  const ro=win(t,4.6,9.4,.5);$('routeSvg').style.opacity=ro;$('dA').style.opacity=P(t,4.8,5);$('dB').style.opacity=P(t,6.5,6.7);
+  if(!planeSet&&t>=5&&t<=6.7){const pt=arc.getPointAtLength(L*dk),pt2=arc.getPointAtLength(Math.min(L,L*dk+2));
+    planeAt(pt.x,pt.y,Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI+90,1-P(t,6.5,6.7),.8);planeSet=true}
+  if(!planeSet)planeAt(0,0,0,0);
+  const ck=back(P(t,6.6,7.5));$('city').style.opacity=P(t,6.6,7.1);$('city').style.transform=`scale(${.7+.3*ck})`;
+  // S3 price
+  $('s3').style.opacity=win(t,9.2,13.6,.5);
+  $('p1').style.opacity=P(t,9.5,10);
+  $('cnt').textContent=Math.round(750*eo(P(t,9.8,11.4)));$('p2').style.transform=`scale(${.9+.1*eo(P(t,9.8,11.4))})`;
+  $('p3').style.opacity=P(t,11.4,11.9);$('p4').style.opacity=P(t,12,12.5);
+  $('p4').style.transform=`translateY(${(1-eo(P(t,12,12.5)))*30}px)`;
+  // S4 badge
+  $('s4').style.opacity=win(t,13.4,17.6,.4);
+  const sk=back(P(t,13.6,14.5));$('seal').style.transform=`scale(${sk}) rotate(${-200+192*eo(P(t,13.6,14.5))}deg)`;
+  $('shine').style.left=(-200+900*eio(P(t,14.8,15.7)))+'px';
+  $('b2').style.opacity=P(t,15,15.5);
+  // S5 destinations
+  $('s5').style.opacity=win(t,17.4,22,.45);
+  $('d0').style.opacity=P(t,17.6,18);$('d1').style.opacity=P(t,17.8,18.3);
+  cards.forEach((c,i)=>{const k=P(t,18.3+i*.22,18.9+i*.22);c.style.opacity=k;c.style.transform=`rotateX(${(1-back(k))*-90}deg)`});
+  // S6 CTA
+  $('s6').style.opacity=P(t,21.8,22.3);
+  $('e0').style.opacity=P(t,22,22.4);$('e1').style.opacity=P(t,22.3,22.8);
+  const pk=back(P(t,22.8,23.4));const pulse=t>23.6?1+.03*Math.sin((t-23.6)*5):1;
+  $('e2').style.transform=`scale(${pk*pulse})`;$('e2').style.opacity=P(t,22.8,23);
+  $('e2').style.boxShadow=`0 0 0 2px rgba(255,243,201,.5) inset,0 0 ${60+40*Math.sin(t*4)}px rgba(216,181,106,${.25*P(t,23.4,23.8)})`;
+  $('e3').style.opacity=P(t,23.6,24.1);$('e4').style.opacity=P(t,24.2,24.7);
+};
+window.setT(0);
+</script>
+</body></html>
