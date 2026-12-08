@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;display:flex;flex-direction:column;gap:40px;padding:0}
+:root{--gold:linear-gradient(115deg,#8a6a2f 0%,#e9cf8a 22%,#fff3c9 38%,#c9a254 55%,#f3dc9a 72%,#9c7633 100%);--g:#d8b56a;--ink:#070605}
+.goldtxt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f{position:relative;overflow:hidden;background:var(--ink);color:#efe3c4;font-family:Montserrat,sans-serif}
+.bg{position:absolute;left:0;right:0;top:0;background:url(skyline.svg) center bottom/cover;filter:saturate(1.05) contrast(1.05)}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,5,.35) 0%,transparent 22%,rgba(7,6,5,.3) 55%,rgba(7,6,5,.55) 80%,var(--ink) 100%)}
+.vign{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,transparent 50%,rgba(0,0,0,.6) 100%)}
+.content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.brandtop{font-family:Cinzel,serif;font-weight:600;font-size:30px;letter-spacing:.34em;padding-left:.34em;margin-bottom:22px}
+.eyebrow{display:flex;align-items:center;gap:22px;font-size:22px;letter-spacing:.5em;font-weight:500;color:#ecdcb2;padding-left:.5em}
+.eyebrow i{width:90px;height:1.5px;background:linear-gradient(90deg,transparent,var(--g))}
+.eyebrow i:last-child{transform:scaleX(-1)}
+.route{display:flex;align-items:center;justify-content:center;gap:26px;font-family:Cinzel,serif;font-weight:600;font-size:46px;letter-spacing:.28em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.route .code{font-family:Montserrat;font-size:20px;letter-spacing:.3em;color:var(--g);display:block;margin-top:6px;font-weight:600}
+.route .path{width:190px;height:40px}
+.city{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.82;letter-spacing:.02em;filter:drop-shadow(0 6px 30px rgba(0,0,0,.7))}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:#f1e6c8;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.price{position:relative;border:1.5px solid rgba(216,181,106,.7);background:linear-gradient(180deg,rgba(10,8,6,.72),rgba(10,8,6,.88));backdrop-filter:blur(6px);padding:30px 70px 26px}
+.price:before{content:"";position:absolute;inset:8px;border:1px solid rgba(216,181,106,.25)}
+.price .lbl{font-size:21px;letter-spacing:.42em;color:#d9c79f;font-weight:500;padding-left:.42em}
+.price .amt{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:1;margin:4px 0 10px}
+.price .amt sup{font-size:.34em;vertical-align:1.2em;margin-left:8px}
+.price .note{font-size:19px;letter-spacing:.12em;color:#bfae86}
+.price .note b{color:#efe3c4;font-weight:600}
+.perks{display:flex;justify-content:center}
+.perk{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:17px;letter-spacing:.2em;font-weight:600;color:#e8dcc0;line-height:1.35}
+.perk .ic{width:78px;height:78px;border-radius:50%;border:1.5px solid var(--g);display:grid;place-items:center;background:radial-gradient(circle,rgba(216,181,106,.14),transparent 70%)}
+.perk svg{width:38px;height:38px;stroke:var(--g);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.board{width:100%;border-top:1px solid rgba(216,181,106,.35);border-bottom:1px solid rgba(216,181,106,.35)}
+.board h3{font-family:Cinzel;font-weight:600;letter-spacing:.32em;color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.d{display:flex;flex-direction:column;align-items:center}
+.d .c{font-family:Montserrat;font-weight:300;letter-spacing:.12em;color:#fff}
+.d .n{letter-spacing:.3em;color:#bfa871;font-weight:600}
+.cta{display:flex;align-items:center;border-radius:999px;background:var(--gold);color:#120e08;box-shadow:0 0 0 1.5px rgba(255,243,201,.5) inset,0 20px 60px rgba(216,181,106,.25)}
+.cta .ghost{border-radius:50%;background:#120e08;display:grid;place-items:center}
+.cta .ghost svg{fill:#f3dc9a}
+.cta .t1{font-weight:600;letter-spacing:.24em}
+.cta .t2{font-weight:700;letter-spacing:.01em;line-height:1}
+.dm{font-family:"Cormorant Garamond",serif;font-style:italic;color:#e6d6ad}
+.dm b{font-style:normal;font-family:Montserrat;font-weight:700;letter-spacing:.1em;color:var(--g);font-size:.8em}
+.trust{display:flex;justify-content:center;gap:34px;font-size:16px;letter-spacing:.22em;color:#bfae86;font-weight:500}
+.trust span:before{content:"◆";color:var(--g);font-size:10px;margin-right:12px;vertical-align:3px}
+.foot{font-family:Cinzel;letter-spacing:.55em;color:#a89366;padding-left:.55em}
+
+.seal{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#120e08;background:var(--gold);transform:rotate(12deg);box-shadow:0 0 0 2px rgba(255,243,201,.5) inset,0 0 0 7px rgba(7,6,5,.85),0 0 0 8.5px rgba(216,181,106,.7),0 18px 50px rgba(0,0,0,.6);z-index:3}
+.seal .s1{font-weight:700;letter-spacing:.28em;padding-left:.28em}
+.seal .s2{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.9}
+.seal .s3{font-weight:700;letter-spacing:.2em;padding-left:.2em}
+.story .seal{width:210px;height:210px;right:-140px;top:40px}
+.story .seal .s1{font-size:15px}.story .seal .s2{font-size:56px;margin:6px 0 4px}.story .seal .s3{font-size:14px}
+.post .seal{width:170px;height:170px;left:-95px;top:-100px;transform:rotate(-12deg)}
+.post .seal .s1{font-size:12px}.post .seal .s2{font-size:44px;margin:4px 0 3px}.post .seal .s3{font-size:11px}
+/* ===== STORY 1080x1920 ===== */
+.story{width:1080px;height:1920px}
+.story .bg{height:1300px}
+.story .content{padding:70px 70px 80px}
+.story .route{margin-top:56px}
+.story .city{font-size:250px;margin-top:6px}
+.story .sub{font-size:42px;margin-top:22px}
+.story .price{margin-top:auto}
+.story .price .amt{font-size:200px}
+.story .perks{gap:58px;margin-top:56px}
+.story .board{margin-top:58px;padding:34px 0 30px}
+.story .board h3{font-size:22px;margin-bottom:26px}
+.story .grid{row-gap:24px}
+.story .d .c{font-size:44px}.story .d .n{font-size:14px;margin-top:4px}
+.story .cta{margin-top:54px;padding:16px 56px 16px 16px;gap:30px}
+.story .cta .ghost{width:96px;height:96px}.story .cta .ghost svg{width:52px;height:52px}
+.story .cta .t1{font-size:17px}.story .cta .t2{font-size:52px;margin-top:4px}
+.story .dm{font-size:32px;margin-top:26px}
+.story .trust{margin-top:40px}
+.story .foot{font-size:18px;margin-top:30px}
+
+/* ===== POST 1080x1350 ===== */
+.post{width:1080px;height:1350px}
+.post .bg{height:960px}
+.post .content{padding:46px 70px 50px}
+.post .route{font-size:36px;margin-top:28px}
+.post .route .path{width:150px}
+.post .city{font-size:190px;margin-top:4px}
+.post .sub{font-size:34px;margin-top:14px}
+.post .mid{display:flex;align-items:center;gap:50px;margin-top:auto}
+.post .price{padding:24px 50px 20px}
+.post .price .lbl{font-size:17px}
+.post .price .amt{font-size:150px}
+.post .price .note{font-size:16px}
+.post .perks{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.post .perk{font-size:14px;gap:10px}
+.post .perk .ic{width:64px;height:64px}.post .perk svg{width:30px;height:30px}
+.post .destline{margin-top:40px;font-size:17px;letter-spacing:.32em;color:#bfa871;font-weight:500}
+.post .destline b{color:var(--g)}
+.post .cta{margin-top:34px;padding:12px 46px 12px 12px;gap:24px}
+.post .cta .ghost{width:76px;height:76px}.post .cta .ghost svg{width:42px;height:42px}
+.post .cta .t1{font-size:14px}.post .cta .t2{font-size:42px;margin-top:3px}
+.post .foot{font-size:15px;margin-top:30px}
+
+.s{width:1080px;height:1920px}
+.s .content{padding:90px 80px 90px}
+.s .bg{height:1920px}
+.s .bg.dim:after{background:linear-gradient(180deg,rgba(7,6,5,.6),rgba(7,6,5,.55) 40%,rgba(7,6,5,.9) 75%,var(--ink))}
+.num{font-family:Cinzel;font-size:20px;letter-spacing:.4em;color:var(--g);margin-top:60px}
+.h1{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.95}
+.h1 em{font-style:italic;font-weight:500}
+.lead{font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1.3;color:#f1e6c8}
+.lead b{font-family:Montserrat;font-size:.62em;letter-spacing:.14em;font-weight:700;color:var(--g)}
+.body{font-size:33px;line-height:1.6;color:#d9cba6;font-weight:400;letter-spacing:.02em}
+.body b{color:#f6e7bf;font-weight:600}
+.mid{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center}
+.next{display:flex;align-items:center;gap:16px;font-size:19px;letter-spacing:.42em;color:var(--g);font-weight:600;padding-left:.42em}
+.next svg{width:34px;height:34px;stroke:var(--g);fill:none;stroke-width:1.6}
+.bigseal{position:relative;width:420px;height:420px;border-radius:50%;background:var(--gold);color:#120e08;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 0 0 3px rgba(255,243,201,.5) inset,0 0 0 14px rgba(7,6,5,.85),0 0 0 16px rgba(216,181,106,.7),0 30px 90px rgba(216,181,106,.25)}
+.bigseal .a{font-size:24px;font-weight:700;letter-spacing:.34em;padding-left:.34em}
+.bigseal .b{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:118px;line-height:.85;margin:10px 0}
+.bigseal .b small{display:block;font-family:Montserrat;font-size:22px;letter-spacing:.4em;padding-left:.4em;margin:8px 0}
+.vs{display:flex;gap:28px;width:100%}
+.vs>div{flex:1;border:1.5px solid rgba(216,181,106,.35);padding:34px 20px;background:rgba(10,8,6,.6)}
+.vs .k{font-size:17px;letter-spacing:.32em;color:#a89366;font-weight:600}
+.vs .v{font-family:"Cormorant Garamond",serif;font-size:76px;font-weight:700;margin-top:8px;line-height:1}
+.vs .old .v{color:#7d705a;text-decoration:line-through;text-decoration-thickness:3px}
+.vs .new{border-color:var(--g);box-shadow:0 0 50px rgba(216,181,106,.15)}
+.steps{width:100%;display:flex;flex-direction:column;text-align:left;margin-top:80px;padding:50px 40px 0;background:rgba(7,6,5,.7);border:1.5px solid rgba(216,181,106,.3)}
+.step{display:flex;gap:40px;align-items:flex-start;position:relative;padding-bottom:62px}
+.step:not(:last-child):before{content:"";position:absolute;left:49px;top:104px;bottom:6px;border-left:2px dashed rgba(216,181,106,.45)}
+.step .n{flex:none;width:100px;height:100px;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:54px;background:radial-gradient(circle,rgba(216,181,106,.18),rgba(7,6,5,.9) 70%)}
+.step .tt{font-family:Cinzel;font-weight:600;font-size:40px;letter-spacing:.08em;color:#fff;margin-top:8px}
+.step .dd{font-size:28px;line-height:1.5;color:#cbbd98;margin-top:10px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:100%;margin-top:60px}
+.why>div{border:1.5px solid rgba(216,181,106,.35);padding:34px 26px;text-align:left;background:rgba(12,10,7,.7)}
+.why svg{width:44px;height:44px;stroke:var(--g);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.why .tt{font-family:Cinzel;font-weight:600;font-size:29px;color:#fff;margin-top:18px;letter-spacing:.05em}
+.why .dd{font-size:23px;color:#bfae86;line-height:1.5;margin-top:8px}
+.s .cta{padding:18px 60px 18px 18px;gap:30px}
+.s .cta .ghost{width:104px;height:104px}.s .cta .ghost svg{width:56px;height:56px}
+.s .cta .t1{font-size:18px}.s .cta .t2{font-size:58px;margin-top:4px}
+</style></head><body>
+<template id="ghost"><svg viewBox="0 0 24 24"><path d="M12 2.5c3.3 0 5.6 2.5 5.6 5.7v2.4c.5.2 1.3-.3 1.8-.1.6.3.4 1-.2 1.3-.7.4-1.8.6-1.7 1.3.5 1.9 2.2 3.4 3.8 3.8.5.1.5.7 0 .9-1 .5-2 .4-2.3.9-.2.4 0 1-.6 1.1-.9.2-1.9-.3-3 .1-1.2.5-1.9 1.6-3.4 1.6s-2.2-1.1-3.4-1.6c-1.1-.4-2.1.1-3-.1-.6-.1-.4-.7-.6-1.1-.3-.5-1.3-.4-2.3-.9-.5-.2-.5-.8 0-.9 1.6-.4 3.3-1.9 3.8-3.8.1-.7-1-.9-1.7-1.3-.6-.3-.8-1-.2-1.3.5-.2 1.3.3 1.8.1V8.2c0-3.2 2.3-5.7 5.6-5.7z"/></svg></template>
+<div class="f s" id="s1"><div class="bg"></div><div class="vign"></div><div class="content">
+<div class="brandtop goldtxt">FLY &amp; MORE</div><div class="eyebrow"><i></i>THE CONCEPT<i></i></div><div class="mid">
+<div class="h1 goldtxt" style="font-size:124px">Business &amp;<br>First Class</div>
+<div class="lead" style="margin-top:26px">without paying the full price.</div>
+<div style="margin-top:110px" class="bigseal"><span class="a">SAVE</span><span class="b">-30%<small>TO</small>-70%</span><span class="a" style="font-size:18px">ON YOUR FLIGHTS</span></div>
+</div><div class="next">HOW DOES IT WORK?<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></div>
+<div class="f s" id="s2"><div class="bg dim"></div><div class="content">
+<div class="brandtop goldtxt">FLY &amp; MORE</div><div class="num">01 — WHO WE ARE</div><div class="mid">
+<div class="h1 goldtxt" style="font-size:96px;margin-top:40px">Your travel<br><em>concierge</em></div>
+<div class="body" style="margin-top:50px;max-width:860px">Fly &amp; More finds and books <b>Business</b> and <b>First Class</b> seats for you at <b>negotiated fares</b>, thanks to our international network.<br><br>Same seat. Same airline. Same comfort.<br><b>Just a much better price.</b></div>
+<div class="vs" style="margin-top:80px">
+ <div class="old"><div class="k">USUAL PRICE</div><div class="v">100%</div></div>
+ <div class="new"><div class="k" style="color:var(--g)">WITH FLY &amp; MORE</div><div class="v goldtxt">-30 to -70%</div></div>
+</div>
+</div><div class="next">TAP TO SEE MORE<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></div>
+<div class="f s" id="s3"><div class="bg dim"></div><div class="content">
+<div class="brandtop goldtxt">FLY &amp; MORE</div><div class="num">02 — HOW IT WORKS</div><div class="mid">
+<div class="h1 goldtxt" style="font-size:96px;margin-top:40px">4 simple steps</div>
+<div class="steps">
+ <div class="step"><div class="n"><span class="goldtxt">1</span></div><div><div class="tt">Send us your trip</div><div class="dd">Destination, dates and number of passengers — on Snapchat.</div></div></div>
+ <div class="step"><div class="n"><span class="goldtxt">2</span></div><div><div class="tt">Get your quote</div><div class="dd">We search the best Business or First Class fare for you.</div></div></div>
+ <div class="step"><div class="n"><span class="goldtxt">3</span></div><div><div class="tt">Confirm &amp; book</div><div class="dd">We handle the booking and send you your ticket.</div></div></div>
+ <div class="step"><div class="n"><span class="goldtxt">4</span></div><div><div class="tt">Fly in style</div><div class="dd">Full flat seat, fine dining, baggage included. Enjoy.</div></div></div>
+</div>
+</div><div class="next">TAP TO SEE MORE<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></div>
+<div class="f s" id="s4"><div class="bg"></div><div class="vign"></div><div class="content">
+<div class="brandtop goldtxt">FLY &amp; MORE</div><div class="num">03 — EXAMPLE</div><div class="mid">
+<div class="route" style="margin-top:60px"><div>CDG<span class="code">PARIS</span></div><svg class="path" viewBox="0 0 190 40"><path d="M4 30 Q95 -8 186 30" fill="none" stroke="#d8b56a" stroke-width="1.6" stroke-dasharray="3 6"/><circle cx="4" cy="30" r="3.5" fill="#d8b56a"/><circle cx="186" cy="30" r="3.5" fill="#d8b56a"/></svg><div>DXB<span class="code">DUBAI</span></div></div>
+<div class="city goldtxt" style="font-size:230px;margin-top:10px">Dubai</div>
+<div class="price" style="margin-top:60px"><div class="lbl">BUSINESS CLASS · FROM</div><div class="amt goldtxt" style="font-size:190px">750<sup>€</sup></div><div class="note">up to <b>1,200 €</b> depending on dates<br><b style="display:inline-block;margin-top:10px;letter-spacing:.3em;color:#f3dc9a">FIRST CLASS ON REQUEST</b></div></div>
+<div class="board" style="margin-top:70px;padding:30px 0 26px;background:rgba(7,6,5,.75)"><h3 style="font-size:20px;margin-bottom:22px">ALSO AVAILABLE</h3><div class="grid" style="row-gap:20px">
+<div class="d"><span class="c" style="font-size:40px">HKT</span><span class="n" style="font-size:13px">PHUKET</span></div><div class="d"><span class="c" style="font-size:40px">DPS</span><span class="n" style="font-size:13px">BALI</span></div><div class="d"><span class="c" style="font-size:40px">MIA</span><span class="n" style="font-size:13px">MIAMI</span></div>
+<div class="d"><span class="c" style="font-size:40px">DSS</span><span class="n" style="font-size:13px">DAKAR</span></div><div class="d"><span class="c" style="font-size:40px">LAX</span><span class="n" style="font-size:13px">LOS ANGELES</span></div><div class="d"><span class="c" style="font-size:40px">HND</span><span class="n" style="font-size:13px">TOKYO</span></div></div></div>
+</div><div class="next">TAP TO SEE MORE<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></div>
+<div class="f s" id="s5"><div class="bg dim"></div><div class="content">
+<div class="brandtop goldtxt">FLY &amp; MORE</div><div class="num">04 — WHY FLY &amp; MORE</div><div class="mid">
+<div class="h1 goldtxt" style="font-size:96px;margin-top:40px">Travel better,<br><em>pay less</em></div>
+<div class="why" style="margin-bottom:90px"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="tt">Fast booking</div><div class="dd">A quote within hours, not days.</div></div><div><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div class="tt">Negotiated fares</div><div class="dd">-30% to -70% on Business &amp; First.</div></div><div><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg><div class="tt">Personal support</div><div class="dd">One contact, before and during your trip.</div></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div class="tt">Worldwide</div><div class="dd">Dubai, Bali, Miami, Tokyo &amp; more.</div></div></div>
+</div>
+<div class="cta"><div class="ghost" data-ghost></div><div style="text-align:left"><div class="t1">ADD ME ON SNAPCHAT</div><div class="t2">@endofera0</div></div></div>
+<div class="dm" style="font-size:34px;margin-top:30px">Send your <b>destination + dates</b> to get your quote</div>
+<div class="foot" style="font-size:18px;margin-top:40px">THE WORLD IN BUSINESS &amp; FIRST CLASS</div>
+</div></div>
+<script>document.querySelectorAll('[data-ghost]').forEach(e=>e.append(document.getElementById('ghost').content.cloneNode(true)))</script>
+</body></html>
